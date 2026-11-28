@@ -1,0 +1,42 @@
+name: Linux System Monitor CI
+
+
+on:
+ push:
+ pull_request:
+
+
+jobs:
+  validate-and-test:
+    name: Validate Bash Scripts
+    runs-on: ubuntu-latest
+
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+
+
+      - name: Validate Bash syntax
+        run: |
+          bash -n scripts/system-monitor.sh
+          bash -n tests/test-monitor.sh
+
+
+      - name: Run ShellCheck
+        run: |
+          shellcheck scripts/system-monitor.sh
+          shellcheck tests/test-monitor.sh
+
+
+      - name: Run automated tests
+        run: |
+          chmod +x scripts/system-monitor.sh tests/test-monitor.sh
+          ./tests/test-monitor.sh 
+

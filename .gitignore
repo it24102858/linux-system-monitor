@@ -1,0 +1,19 @@
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Editor backup files
+*.save
+*.swp
+*~
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
