@@ -8,35 +8,50 @@ on:
 
 jobs:
   validate-and-test:
-    name: Validate Bash Scripts
-    runs-on: ubuntu-latest
+     name: Validate Bash Scripts
+     runs-on: ubuntu-latest
 
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@v4
 
 
-      - name: Install ShellCheck
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y shellcheck
+       - name: Install ShellCheck
+         run: |
+           sudo apt-get update
+           sudo apt-get install -y shellcheck
 
 
-      - name: Validate Bash syntax
-        run: |
-          bash -n scripts/system-monitor.sh
-          bash -n tests/test-monitor.sh
+       - name: Make scripts executable
+         run: |
+           chmod +x scripts/system-monitor.sh
+           chmod +x scripts/system-monitor-dashboard.sh
+           chmod +x tests/test-monitor.sh
+           chmod +x tests/test-dashboard.sh
 
 
-      - name: Run ShellCheck
-        run: |
-          shellcheck scripts/system-monitor.sh
-          shellcheck tests/test-monitor.sh
+       - name: Validate Bash syntax
+         run: |
+           bash -n scripts/system-monitor.sh
+           bash -n scripts/system-monitor-dashboard.sh
+           bash -n tests/test-monitor.sh
+           bash -n tests/test-dashboard.sh
 
 
-      - name: Run automated tests
-        run: |
-          chmod +x scripts/system-monitor.sh tests/test-monitor.sh
-          ./tests/test-monitor.sh 
+       - name: Run ShellCheck
+         run: |
+           shellcheck scripts/system-monitor.sh
+           shellcheck scripts/system-monitor-dashboard.sh
+           shellcheck tests/test-monitor.sh
+           shellcheck tests/test-dashboard.sh
 
+
+       - name: Run original monitoring tests
+         run: |
+           ./tests/test-monitor.sh
+
+
+       - name: Run dashboard tests
+         run: |
+           ./tests/test-dashboard.sh
